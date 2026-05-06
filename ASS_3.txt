@@ -1,0 +1,53 @@
+ASS_3
+
+
+///////////
+
+from mpi4py import MPI
+
+comm = MPI.COMM_WORLD
+rank = comm.Get_rank()
+size = comm.Get_size()
+
+# Total elements
+N = 8
+
+# Only root creates array
+if rank == 0:
+    data = [1, 2, 3, 4, 5, 6, 7, 8]
+    print("Original Array:", data)
+else:
+    data = None
+
+# Scatter data to all processes
+chunk = comm.scatter([data[i::size] for i in range(size)] if rank == 0 else None, root=0)
+
+# Each process calculates partial sum
+local_sum = sum(chunk)
+print(f"Process {rank} received {chunk} and computed sum = {local_sum}")
+
+# Gather all sums at root
+total_sum = comm.reduce(local_sum, op=MPI.SUM, root=0)
+
+# Root prints final result
+if rank == 0:
+    print("Final Sum =", total_sum)
+
+
+////////////////////////
+
+mpiexec
+
+mpirun
+
+/////////
+
+mpiexec -n 4 python sum_mpi.py
+
+mpiexec -n 4 py sum_mpi.py
+
+mpirun -n 4 python sum_mpi.py
+
+
+
+

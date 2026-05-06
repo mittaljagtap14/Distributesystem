@@ -1,0 +1,66 @@
+ASS_6
+
+
+bully.py
+
+\\\\\\\\
+
+n = int(input("Enter number of processes: "))
+
+processes = list(range(1, n + 1))
+print("Processes:", processes)
+
+coordinator = max(processes)
+print("Initial Coordinator:", coordinator)
+
+failed = int(input("Enter process to fail: "))
+processes.remove(failed)
+
+print("Remaining Processes:", processes)
+
+init = int(input("Enter initiator: "))
+
+print("\nElection Process:")
+
+for p in processes:
+    if p > init:
+        print(f"Process {init} sends election message to Process {p}")
+
+new_coordinator = max(processes)
+
+print("\nNew Coordinator is Process", new_coordinator)
+
+
+
+\\\\\\\\\\\\\\
+
+ring.py
+
+\\\\\
+
+n = int(input("Enter number of processes: "))
+
+processes = list(range(1, n + 1))
+print("Processes:", processes)
+
+failed = int(input("Enter failed coordinator: "))
+processes.remove(failed)
+
+print("Remaining Processes:", processes)
+
+init = int(input("Enter initiator: "))
+
+print("\nElection Process:")
+
+ring = processes[processes.index(init):] + processes[:processes.index(init)]
+
+msg = []
+
+for p in ring:
+    msg.append(p)
+    print(f"Process {p} passes message {msg}")
+
+new_coordinator = max(msg)
+
+print("\nNew Coordinator is Process", new_coordinator)
+\\\\\\\\\\\\

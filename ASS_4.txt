@@ -1,0 +1,42 @@
+ASS_4
+
+
+\\\\\\\
+
+n = int(input("Enter number of processes (including master): "))
+
+# Input times of all processes
+times = []
+
+for i in range(n):
+    t = int(input(f"Enter time for process {i}: "))
+    times.append(t)
+
+print("\nInitial Times:", times)
+
+# Step 1: Calculate average time
+avg_time = sum(times) // n
+print("Average Time:", avg_time)
+
+# Step 2: Calculate adjustments
+adjustments = []
+for t in times:
+    adjustments.append(avg_time - t)
+
+print("\nAdjustments for each process:")
+for i in range(n):
+    print(f"Process {i}: {adjustments[i]}")
+
+# Step 3: Apply adjustments
+new_times = []
+for i in range(n):
+    new_times.append(times[i] + adjustments[i])
+
+print("\nSynchronized Times:", new_times)
+
+\\\\\\\\
+
+python berkeley.py
+
+
+

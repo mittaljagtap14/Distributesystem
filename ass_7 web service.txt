@@ -1,0 +1,151 @@
+ass_7 web service
+
+\\\\\\\\\\\\
+
+
+Server.py
+
+\\\\\\\\\\
+
+from flask import Flask, request
+
+app = Flask(__name__)
+
+# ---------------- HOME PAGE ----------------
+@app.route('/')
+def home():
+    return """
+    <html>
+    <head>
+        <title>Student Result System</title>
+        <style>
+            body {
+                font-family: Arial;
+                background-color: #f2f2f2;
+                text-align: center;
+            }
+            .box {
+                background: white;
+                padding: 20px;
+                margin: 100px auto;
+                width: 300px;
+                border-radius: 10px;
+                box-shadow: 0 0 10px gray;
+            }
+            input {
+                width: 80%;
+                padding: 8px;
+                margin: 5px;
+            }
+            button {
+                padding: 10px 20px;
+                background: blue;
+                color: white;
+                border: none;
+                border-radius: 5px;
+            }
+        </style>
+    </head>
+
+    <body>
+        <div class="box">
+            <h2>Student Result System</h2>
+            <form action="/result" method="post">
+                <input type="number" name="m1" placeholder="Subject 1" required><br>
+                <input type="number" name="m2" placeholder="Subject 2" required><br>
+                <input type="number" name="m3" placeholder="Subject 3" required><br>
+                <button type="submit">Calculate Result</button>
+            </form>
+        </div>
+    </body>
+    </html>
+    """
+
+# ---------------- RESULT PAGE ----------------
+@app.route('/result', methods=['POST'])
+def result():
+    m1 = int(request.form['m1'])
+    m2 = int(request.form['m2'])
+    m3 = int(request.form['m3'])
+
+    total = m1 + m2 + m3
+    percentage = total / 3
+
+    if percentage >= 75:
+        grade = "A"
+    elif percentage >= 60:
+        grade = "B"
+    else:
+        grade = "C"
+
+    return f"""
+    <html>
+    <head>
+        <title>Result</title>
+        <style>
+            body {{
+                font-family: Arial;
+                background-color: #f2f2f2;
+                text-align: center;
+            }}
+            .box {{
+                background: white;
+                padding: 20px;
+                margin: 100px auto;
+                width: 300px;
+                border-radius: 10px;
+                box-shadow: 0 0 10px gray;
+            }}
+            a {{
+                text-decoration: none;
+                color: white;
+                background: blue;
+                padding: 8px 15px;
+                border-radius: 5px;
+            }}
+        </style>
+    </head>
+
+    <body>
+        <div class="box">
+            <h2>Result</h2>
+            <p><b>Total:</b> {total}</p>
+            <p><b>Percentage:</b> {percentage:.2f}%</p>
+            <p><b>Grade:</b> {grade}</p>
+            <br>
+            <a href="/">Go Back</a>
+        </div>
+    </body>
+    </html>
+    """
+
+# ---------------- RUN SERVER ----------------
+if __name__ == '__main__':
+    app.run(debug=True)
+
+
+
+\\\\\\\\\\\\\\\\\\\\\
+
+Client.py
+
+\\\\\\\\\\\\\\
+
+import requests
+
+# URL of Flask server
+url = "http://127.0.0.1:5000/result"
+
+# Data to send
+data = {
+    "m1": 85,
+    "m2": 75,
+    "m3": 65
+}
+
+# Send POST request
+response = requests.post(url, data=data)
+
+print("Server Response:\n")
+print(response.text)
+
